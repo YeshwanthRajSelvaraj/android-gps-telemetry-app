@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf8'?>
+<resources>
+  <color name="background">#eceff1</color>
+  <color name="primary">#1565c0</color>
+  <color name="secondary">#00897b</color>
+  <color name="surface">#ffffff</color>
+  <color name="text_primary">#212121</color>
+  <color name="text_secondary">#757575</color>
+  <string name="app_name">GPS Location Lab</string>
+  <string name="btn_get_location">Get Current Location</string>
+  <string name="btn_open_maps">Open in Maps App</string>
+  <string name="btn_refresh_location">Refresh Location</string>
+  <string name="lab_subtitle">Lab Exp 4: Location Services &amp; Runtime Permissions</string>
+  <string name="status_awaiting">"Tap 'Get Current Location' to acquire GPS coordinates"</string>
+</resources>
