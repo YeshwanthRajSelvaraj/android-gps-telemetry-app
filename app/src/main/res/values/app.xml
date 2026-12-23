@@ -10,6 +10,6 @@
   <string name="btn_get_location">Get Current Location</string>
   <string name="btn_open_maps">Open in Maps App</string>
   <string name="btn_refresh_location">Refresh Location</string>
-  <string name="lab_subtitle">Lab Exp 4: Location Services &amp; Runtime Permissions</string>
+  <string name="lab_subtitle">Location Services &amp; Runtime Permissions</string>
   <string name="status_awaiting">"Tap 'Get Current Location' to acquire GPS coordinates"</string>
 </resources>
