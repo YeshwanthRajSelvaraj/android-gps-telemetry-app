@@ -2,24 +2,40 @@
 
 Display a position only after the user grants location access. Allow a map app to open the coordinates.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/gps-location-lab-android-app/releases/tag/lab-1) &middot; [Build instructions](#build-and-install) &middot; [End-to-end verification](#end-to-end-verification)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-gps-telemetry-tracker/releases/tag/lab-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
 A last known location is a cached observation. Its timestamp and provider matter when interpreting the result.
 
 ```mermaid
-flowchart TD
-    A["Location controls"] -->|User Input / Trigger| B["Runtime permission check"]
-    B -->|Validation & Processing| C["LocationManager and last known fixes"]
-    C -->|Persistence / System Output| D["Coordinates and map intent"]
-    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef core fill:#f1f5f9,stroke:#475569,color:#0f172a
-    classDef result fill:#ccfbf1,stroke:#0f766e,color:#134e4a
-    class A input
-    class B,C core
-    class D result
+flowchart LR
+    subgraph UI["Presentation Layer"]
+        C["Location Controls"]
+        T["Telemetry Card"]
+    end
+    subgraph Core["Permission & Location Layer"]
+        P["ActivityCompat Permission Check"]
+        L["LocationManager (GPS / Network)"]
+        G["geo: URI Intent Builder"]
+    end
+    subgraph Sys["Android System"]
+        S["Location Services / Settings"]
+        Map["External Maps App"]
+    end
+    C --> P -->|Granted| L --> T
+    P -->|Disabled| S
+    T --> G --> Map
 ```
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Language** | Java 21 |
+| **UI Framework** | XML + Material Components |
+| **Core APIs & Libraries** | LocationManager (GPS/Network), ActivityCompat Runtime Permissions, geo: URI |
+| **Build System** | Gradle Kotlin DSL + JDK 21 |
 
 ## Annotated UI Walkthrough
 
@@ -36,22 +52,22 @@ Each numbered red circle highlights the interactive component and its role in th
 | **4** | Open in Maps | Launches an external map application via a geo: URI implicit Intent. |
 
 
-## Build and install
+## Build and Install
 
-Use JDK 21, Android Studio and an Android SDK. Install the SDK platform listed below, accept its licenses and set ANDROID_HOME. Gradle downloads dependencies on the first build. No API key is required for the default build.
+Use **JDK 21**, Android Studio, and an Android SDK with the target platform installed. Gradle downloads dependencies automatically on the first build, and no API key is required for the default build.
 
 | Module | Application ID | Minimum API | Compile API | Source |
 |---|---|---|---|---|
-| app | `com.lab.gpslocation` | 24 | 36.1 | [Java](app/src/main/java) |
+| `app` | `com.lab.gpslocation` | 24 | 36.1 | [Java](app/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/gps-location-lab-android-app.git
-cd gps-location-lab-android-app
+git clone https://github.com/YeshwanthRajSelvaraj/android-gps-telemetry-tracker.git
+cd android-gps-telemetry-tracker
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-On Windows use `gradlew.bat` instead of `./gradlew`. Connect one test device or boot an emulator before running adb. Locally generated debug keys can differ from the release key. Uninstalling a mismatched build removes its local data.
+On Windows, use `gradlew.bat` instead of `./gradlew`. Connect a physical device or boot an emulator before running `adb`.
 
 ## End-to-End Verification
 
@@ -59,10 +75,12 @@ Grant precise access, send a simulated location and refresh. Compare displayed c
 
 ### Verification Checklist
 
-Record the Android API level, granted permissions, test inputs, expected result, and observed result. Repeat after restarting the activity to confirm state persistence. Distinguish a denied permission or unavailable sensor from a logic error. Gradle reports `NO-SOURCE` when a module has no unit tests.
+- Record the Android API level, granted runtime permissions, test inputs, expected outcome, and observed behavior.
+- Restart the activity or process to confirm state persistence where applicable.
+- Distinguish denied permissions or unavailable emulator sensors from application logic errors.
 
 ### Source Provenance
 
-Reconstructed from the standalone Android APK using its Java bytecode and layout resources, with build files and manifest recreated cleanly.
+Reconstructed from the standalone Android APK using its bytecode and layout resources, with Gradle build files and manifests recreated cleanly.
 
 Debug builds are provided for local testing and verification.
